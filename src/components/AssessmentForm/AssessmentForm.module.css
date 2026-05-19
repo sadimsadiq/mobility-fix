@@ -1,0 +1,461 @@
+.page {
+  flex: 1;
+  padding: 48px 24px;
+
+  @media (max-width: 640px) {
+    padding: 32px 16px;
+  }
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ---- Step animation ---- */
+.stepContent {
+  animation: slideInForward 240ms ease both;
+}
+
+.stepContent.back {
+  animation: slideInBack 240ms ease both;
+}
+
+@keyframes slideInForward {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInBack {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.stepTitle {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.stepSub {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-top: -12px;
+  line-height: 1.5;
+}
+
+/* ---- Area Grid (Step 1) ---- */
+.areaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+
+  @media (max-width: 500px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.areaCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--transition);
+
+  &:hover {
+    border-color: rgba(0, 212, 255, 0.3);
+    background: var(--bg-card-hover);
+  }
+
+  &.selected {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+}
+
+.areaIcon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.areaLabel {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.areaDesc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* ---- Pain Slider (Step 2) ---- */
+.painDisplay {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.painNumber {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.painLabel {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--border);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: 3px solid var(--bg-primary);
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+    transition: transform var(--transition);
+  }
+
+  &::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  &::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: 3px solid var(--bg-primary);
+  }
+}
+
+.sliderLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: -16px;
+}
+
+.painWarning {
+  background: var(--warning-bg);
+  border: 1px solid rgba(255, 165, 2, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--warning);
+  font-weight: 500;
+}
+
+/* ---- Option List (Steps 3, 4) ---- */
+.optionList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.optionBtn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 15px;
+  color: var(--text-secondary);
+  transition: all var(--transition);
+  font-weight: 500;
+
+  &:hover {
+    border-color: rgba(0, 212, 255, 0.25);
+    color: var(--text-primary);
+    background: var(--bg-card-hover);
+  }
+
+  &.selected {
+    border-color: var(--accent);
+    color: var(--text-primary);
+    background: var(--accent-glow);
+  }
+
+  &.warningOpt {
+    &:hover, &.selected {
+      border-color: var(--warning);
+      background: var(--warning-bg);
+    }
+  }
+}
+
+.warnIcon {
+  color: var(--warning);
+  flex-shrink: 0;
+}
+
+.check {
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.symptomNotice {
+  background: var(--warning-bg);
+  border: 1px solid rgba(255, 165, 2, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--warning);
+}
+
+/* ---- Goal Grid (Step 5) ---- */
+.goalGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+
+  @media (max-width: 500px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.goalCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  transition: all var(--transition);
+
+  &:hover {
+    border-color: rgba(0, 212, 255, 0.3);
+    background: var(--bg-card-hover);
+  }
+
+  &.selected {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+}
+
+.goalLabel {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.goalDesc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.goalCheck {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* ---- Time & Equipment (Step 6) ---- */
+.subSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.subLabel {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.timeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+
+  @media (max-width: 500px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.timeCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--transition);
+
+  &:hover {
+    border-color: rgba(0, 212, 255, 0.3);
+    background: var(--bg-card-hover);
+  }
+
+  &.selected {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+}
+
+.timeValue {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.timeDesc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.equipGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.equipBtn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all var(--transition);
+
+  &:hover {
+    border-color: rgba(0, 212, 255, 0.3);
+    color: var(--text-primary);
+    background: var(--bg-card-hover);
+  }
+
+  &.selected {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-glow);
+  }
+}
+
+/* ---- Navigation ---- */
+.nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.backBtn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all var(--transition);
+
+  &:hover {
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+    background: var(--bg-card);
+  }
+}
+
+.nextBtn {
+  flex: 1;
+  background: var(--accent);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 14px 24px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  transition: opacity var(--transition), transform var(--transition);
+  letter-spacing: 0.01em;
+
+  &:hover:not(.disabled) {
+    opacity: 0.88;
+    transform: translateY(-1px);
+  }
+
+  &.disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+/* ---- Footer ---- */
+.footer {
+  margin-top: 24px;
+}
